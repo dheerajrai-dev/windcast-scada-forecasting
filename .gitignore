@@ -1,0 +1,20 @@
+# dataset and docs
+Data/raw/*
+Data/processed/*.csv
+
+# ipython notebooks
+.ipynb_checkpoints
+.ipynb_checkpoints/*
+
+# Virtual environments
+.venv/*
+
+# pychache
+__pycache__
+__pycache__/*
+*.py[cod]
+
+
+# Temporary files
+*.log
+.DS_Store
