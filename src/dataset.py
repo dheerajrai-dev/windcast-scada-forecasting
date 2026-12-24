@@ -80,7 +80,7 @@ class DatasetPipeline:
         ) / 86_400.0
         year_length = np.where(timestamps.dt.is_leap_year, 366.0, 365.0)
         day_of_year_phase = (
-            timestamps.dt.dayofyear - 1 + fraction_of_day
+            timestamps.dt.day_of_year - 1 + fraction_of_day
         ) / year_length
         year_radians = 2.0 * np.pi * day_of_year_phase
         result["doy_sin"] = np.sin(year_radians)
