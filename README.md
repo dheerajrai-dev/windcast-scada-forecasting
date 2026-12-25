@@ -185,4 +185,4 @@ At `+1h` (`73,258` calm + `10,123` steep-ramp = `83,381`) and `+6h` (`58,933` ca
 ## 11. License
 
 - **Dataset:** Vestas V52 SCADA dataset by Byrne & MacArtain (2022), DkIT, available under the **Creative Commons Attribution (CC BY)** license via [Mendeley Data](https://data.mendeley.com/datasets/tm988rs48k).
-- **Codebase:** Provided for educational and portfolio demonstration purposes.
+- **Codebase:** Released under the [MIT License](LICENSE).
