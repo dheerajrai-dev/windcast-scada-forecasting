@@ -22,6 +22,9 @@ __pycache__/*
 *.log
 .DS_Store
 
+# Generated prediction arrays
+results/*.npy
+
 # Trained model checkpoints
 checkpoints/
 *.pt
