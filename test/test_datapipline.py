@@ -4,7 +4,7 @@ import torch
 
 from src.dataset import DatasetPipeline, ScadaDataset
 from src.metrics import evaluate
-from src.model import Forcaster
+from src.model import Forcaster, count_trainable_params, find_matched_gru_hidden
 
 
 def test_pipeline_and_windows():
@@ -42,15 +42,32 @@ def test_pipeline_and_windows():
 
 
 def test_metrics_and_model():
-    """Check Skill Score sanity and LSTM/GRU output shapes."""
+    """Check Skill Score, clipping, ramp slicing, model shapes, and param matching."""
     y_true = np.array([[100.0, 200.0], [50.0, 300.0]])
     y_persist = np.array([[90.0, 90.0], [50.0, 50.0]])
 
     assert evaluate(y_true, y_persist, y_persist)["Persistence Skill Score"] == 0.0
-    assert evaluate(y_true, y_true, y_persist)["Persistence Skill Score"] == 1.0
+    perfect = evaluate(y_true, y_true, y_persist)
+    assert perfect["Mean Absolute Error"] == 0.0
+    assert perfect["Persistence Skill Score"] == 1.0
+
+    # Check [0, 850] kW clipping and Per Horizon Ramp RMSE calculation
+    clipped = evaluate(
+        np.array([[0.0, 850.0], [100.0, 200.0]]),
+        np.array([[-25.0, 900.0], [100.0, 200.0]]),
+        np.array([[200.0, 500.0], [100.0, 200.0]]),
+    )
+    assert clipped["Mean Absolute Error"] == 0.0
+    assert np.isfinite(clipped["Per Horizon"]["+10m"]["Ramp RMSE"])
 
     dummy_x = torch.randn(16, 36, 26)
     for cell in ["lstm", "gru"]:
         model = Forcaster(input_size=26, hidden_size=64, num_layers=2, output_size=5, cell_type=cell)
         out = model(dummy_x)
         assert out.shape == (16, 5)
+        assert torch.isfinite(out).all()
+
+    lstm_params = count_trainable_params(Forcaster(26, 64, 2, 5, cell_type="lstm"))
+    matched_h = find_matched_gru_hidden(26, 2, 5, lstm_params)
+    gru_matched_params = count_trainable_params(Forcaster(26, matched_h, 2, 5, cell_type="gru"))
+    assert abs(gru_matched_params - lstm_params) / lstm_params <= 0.03
