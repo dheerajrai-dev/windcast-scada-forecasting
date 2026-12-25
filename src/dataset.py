@@ -221,31 +221,3 @@ class ScadaDataset(Dataset):
         y_window = self.target[[t + h for h in self.horizons]]
 
         return torch.from_numpy(x_window), torch.from_numpy(y_window)
-
-
-if __name__ == "__main__":
-    # Quick check to see each step of DatasetPipeline working
-    pipeline = DatasetPipeline()
-    df = pipeline.load_data()
-    df = pipeline.cyclic_feature_engineering(df)
-    train_df, val_df, test_df = pipeline.chronological_split(df)
-
-    print("Train:", train_df["Timestamps"].min(), "to", train_df["Timestamps"].max(), "| rows:", len(train_df))
-    print("Val:  ", val_df["Timestamps"].min(), "to", val_df["Timestamps"].max(), "| rows:", len(val_df))
-    print("Test: ", test_df["Timestamps"].min(), "to", test_df["Timestamps"].max(), "| rows:", len(test_df))
-
-    (tr_x, tr_y), (va_x, va_y), (te_x, te_y) = pipeline.feature_split(train_df, val_df, test_df)
-    tr_x_sc, va_x_sc, te_x_sc = pipeline.scale_features(tr_x, va_x, te_x)
-    tr_y_sc, va_y_sc, te_y_sc = pipeline.scale_target(tr_y, va_y, te_y)
-    pipeline.save_scalers("Data/processed")
-    print("Saved x_scaler.joblib and y_scaler.joblib to Data/processed")
-
-    tr_origins = pipeline.find_valid_windows(tr_x_sc, tr_y_sc)
-    va_origins = pipeline.find_valid_windows(va_x_sc, va_y_sc)
-    te_origins = pipeline.find_valid_windows(te_x_sc, te_y_sc)
-    print(f"Valid windows -> Train: {len(tr_origins):,} | Val: {len(va_origins):,} | Test: {len(te_origins):,}")
-
-    train_dataset = ScadaDataset(tr_x_sc, tr_y_sc, tr_origins)
-    sample_x, sample_y = train_dataset[0]
-    print("Sample window shapes -> X:", tuple(sample_x.shape), "| y:", tuple(sample_y.shape))
-    print("Any NaN in sample window -> X:", bool(torch.isnan(sample_x).any()), "| y:", bool(torch.isnan(sample_y).any()))
