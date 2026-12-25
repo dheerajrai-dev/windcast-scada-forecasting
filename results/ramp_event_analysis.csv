@@ -1,0 +1,151 @@
+Model,Horizon,Slice,N,MAE,RMSE
+Persistence,+10m,Calm (<150 kW),80720,26.578,41.732
+Persistence,+10m,Steep Ramp (>=150 kW),2661,207.814,215.365
+Persistence,+10m,Cut-in (<4 m/s),24025,4.0,13.181
+Persistence,+10m,Slope (4-14 m/s),58879,44.018,66.26
+Persistence,+10m,Rated (>14 m/s),477,22.04,52.732
+Persistence,+30m,Calm (<150 kW),76632,34.994,51.274
+Persistence,+30m,Steep Ramp (>=150 kW),6749,227.577,240.42
+Persistence,+30m,Cut-in (<4 m/s),24025,10.188,29.069
+Persistence,+30m,Slope (4-14 m/s),58879,67.217,98.226
+Persistence,+30m,Rated (>14 m/s),477,31.633,81.712
+Persistence,+1h,Calm (<150 kW),73258,39.627,56.247
+Persistence,+1h,Steep Ramp (>=150 kW),10123,239.826,255.43
+Persistence,+1h,Cut-in (<4 m/s),24025,16.395,43.636
+Persistence,+1h,Slope (4-14 m/s),58879,83.46,119.473
+Persistence,+1h,Rated (>14 m/s),477,47.89,112.831
+Persistence,+3h,Calm (<150 kW),65780,45.921,62.368
+Persistence,+3h,Steep Ramp (>=150 kW),17601,272.137,294.968
+Persistence,+3h,Cut-in (<4 m/s),24025,35.823,82.456
+Persistence,+3h,Slope (4-14 m/s),58879,117.248,165.153
+Persistence,+3h,Rated (>14 m/s),477,97.442,194.067
+Persistence,+6h,Calm (<150 kW),58933,50.22,66.217
+Persistence,+6h,Steep Ramp (>=150 kW),24448,302.554,331.506
+Persistence,+6h,Cut-in (<4 m/s),24025,61.199,123.245
+Persistence,+6h,Slope (4-14 m/s),58879,149.357,207.386
+Persistence,+6h,Rated (>14 m/s),477,193.281,316.872
+Ridge,+10m,Calm (<150 kW),80720,27.305,41.1
+Ridge,+10m,Steep Ramp (>=150 kW),2661,191.783,199.669
+Ridge,+10m,Cut-in (<4 m/s),24025,7.01,12.955
+Ridge,+10m,Slope (4-14 m/s),58879,43.064,63.483
+Ridge,+10m,Rated (>14 m/s),477,21.856,48.445
+Ridge,+30m,Calm (<150 kW),76632,37.567,52.05
+Ridge,+30m,Steep Ramp (>=150 kW),6749,203.809,217.463
+Ridge,+30m,Cut-in (<4 m/s),24025,16.269,27.56
+Ridge,+30m,Slope (4-14 m/s),58879,65.366,92.694
+Ridge,+30m,Rated (>14 m/s),477,30.964,74.134
+Ridge,+1h,Calm (<150 kW),73258,44.067,58.983
+Ridge,+1h,Steep Ramp (>=150 kW),10123,209.199,226.31
+Ridge,+1h,Cut-in (<4 m/s),24025,24.366,40.585
+Ridge,+1h,Slope (4-14 m/s),58879,80.446,111.275
+Ridge,+1h,Rated (>14 m/s),477,50.315,99.39
+Ridge,+3h,Calm (<150 kW),65780,58.456,75.611
+Ridge,+3h,Steep Ramp (>=150 kW),17601,217.583,244.159
+Ridge,+3h,Cut-in (<4 m/s),24025,47.469,74.583
+Ridge,+3h,Slope (4-14 m/s),58879,110.069,147.446
+Ridge,+3h,Rated (>14 m/s),477,112.641,156.143
+Ridge,+6h,Calm (<150 kW),58933,73.116,93.431
+Ridge,+6h,Steep Ramp (>=150 kW),24448,218.5,252.845
+Ridge,+6h,Cut-in (<4 m/s),24025,71.65,106.348
+Ridge,+6h,Slope (4-14 m/s),58879,133.197,173.936
+Ridge,+6h,Rated (>14 m/s),477,182.278,226.116
+LightGBM,+10m,Calm (<150 kW),80720,26.426,41.068
+LightGBM,+10m,Steep Ramp (>=150 kW),2661,178.989,189.086
+LightGBM,+10m,Cut-in (<4 m/s),24025,5.041,11.251
+LightGBM,+10m,Slope (4-14 m/s),58879,42.088,62.155
+LightGBM,+10m,Rated (>14 m/s),477,21.391,40.378
+LightGBM,+30m,Calm (<150 kW),76632,36.948,52.958
+LightGBM,+30m,Steep Ramp (>=150 kW),6749,191.189,207.72
+LightGBM,+30m,Cut-in (<4 m/s),24025,13.744,26.026
+LightGBM,+30m,Slope (4-14 m/s),58879,64.113,90.996
+LightGBM,+30m,Rated (>14 m/s),477,34.828,69.55
+LightGBM,+1h,Calm (<150 kW),73258,43.629,60.143
+LightGBM,+1h,Steep Ramp (>=150 kW),10123,196.934,217.495
+LightGBM,+1h,Cut-in (<4 m/s),24025,21.549,39.081
+LightGBM,+1h,Slope (4-14 m/s),58879,78.852,109.247
+LightGBM,+1h,Rated (>14 m/s),477,61.418,96.432
+LightGBM,+3h,Calm (<150 kW),65780,56.97,75.882
+LightGBM,+3h,Steep Ramp (>=150 kW),17601,205.892,237.033
+LightGBM,+3h,Cut-in (<4 m/s),24025,43.106,71.758
+LightGBM,+3h,Slope (4-14 m/s),58879,106.442,144.567
+LightGBM,+3h,Rated (>14 m/s),477,143.74,167.656
+LightGBM,+6h,Calm (<150 kW),58933,69.739,91.852
+LightGBM,+6h,Steep Ramp (>=150 kW),24448,208.917,248.385
+LightGBM,+6h,Cut-in (<4 m/s),24025,66.434,103.792
+LightGBM,+6h,Slope (4-14 m/s),58879,127.804,170.977
+LightGBM,+6h,Rated (>14 m/s),477,202.319,231.144
+lstm_h64,+10m,Calm (<150 kW),80720,27.755,42.478
+lstm_h64,+10m,Steep Ramp (>=150 kW),2661,171.214,183.335
+lstm_h64,+10m,Cut-in (<4 m/s),24025,7.052,12.981
+lstm_h64,+10m,Slope (4-14 m/s),58879,42.738,62.532
+lstm_h64,+10m,Rated (>14 m/s),477,21.403,40.792
+lstm_h64,+30m,Calm (<150 kW),76632,37.134,53.106
+lstm_h64,+30m,Steep Ramp (>=150 kW),6749,185.608,203.936
+lstm_h64,+30m,Cut-in (<4 m/s),24025,14.478,25.913
+lstm_h64,+30m,Slope (4-14 m/s),58879,63.394,90.134
+lstm_h64,+30m,Rated (>14 m/s),477,37.504,69.917
+lstm_h64,+1h,Calm (<150 kW),73258,42.94,59.343
+lstm_h64,+1h,Steep Ramp (>=150 kW),10123,192.742,215.486
+lstm_h64,+1h,Cut-in (<4 m/s),24025,21.96,38.42
+lstm_h64,+1h,Slope (4-14 m/s),58879,77.213,108.143
+lstm_h64,+1h,Rated (>14 m/s),477,48.246,91.73
+lstm_h64,+3h,Calm (<150 kW),65780,54.387,73.5
+lstm_h64,+3h,Steep Ramp (>=150 kW),17601,203.982,238.524
+lstm_h64,+3h,Cut-in (<4 m/s),24025,41.32,70.588
+lstm_h64,+3h,Slope (4-14 m/s),58879,104.128,144.434
+lstm_h64,+3h,Rated (>14 m/s),477,92.623,139.264
+lstm_h64,+6h,Calm (<150 kW),58933,64.713,87.552
+lstm_h64,+6h,Steep Ramp (>=150 kW),24448,206.703,250.99
+lstm_h64,+6h,Cut-in (<4 m/s),24025,63.434,102.892
+lstm_h64,+6h,Slope (4-14 m/s),58879,123.412,170.869
+lstm_h64,+6h,Rated (>14 m/s),477,161.03,204.732
+gru_h64,+10m,Calm (<150 kW),80720,27.782,42.647
+gru_h64,+10m,Steep Ramp (>=150 kW),2661,169.794,182.25
+gru_h64,+10m,Cut-in (<4 m/s),24025,6.953,13.166
+gru_h64,+10m,Slope (4-14 m/s),58879,42.747,62.528
+gru_h64,+10m,Rated (>14 m/s),477,21.975,41.079
+gru_h64,+30m,Calm (<150 kW),76632,36.819,52.85
+gru_h64,+30m,Steep Ramp (>=150 kW),6749,184.328,202.668
+gru_h64,+30m,Cut-in (<4 m/s),24025,14.089,26.001
+gru_h64,+30m,Slope (4-14 m/s),58879,62.979,89.592
+gru_h64,+30m,Rated (>14 m/s),477,39.731,71.338
+gru_h64,+1h,Calm (<150 kW),73258,42.204,59.01
+gru_h64,+1h,Steep Ramp (>=150 kW),10123,190.335,213.086
+gru_h64,+1h,Cut-in (<4 m/s),24025,20.379,37.981
+gru_h64,+1h,Slope (4-14 m/s),58879,76.473,107.144
+gru_h64,+1h,Rated (>14 m/s),477,55.074,93.649
+gru_h64,+3h,Calm (<150 kW),65780,53.872,73.745
+gru_h64,+3h,Steep Ramp (>=150 kW),17601,200.502,234.649
+gru_h64,+3h,Cut-in (<4 m/s),24025,38.976,70.077
+gru_h64,+3h,Slope (4-14 m/s),58879,103.303,142.706
+gru_h64,+3h,Rated (>14 m/s),477,113.127,147.115
+gru_h64,+6h,Calm (<150 kW),58933,63.708,88.57
+gru_h64,+6h,Steep Ramp (>=150 kW),24448,202.937,248.369
+gru_h64,+6h,Cut-in (<4 m/s),24025,60.176,102.524
+gru_h64,+6h,Slope (4-14 m/s),58879,121.933,169.665
+gru_h64,+6h,Rated (>14 m/s),477,190.558,220.397
+gru_h75,+10m,Calm (<150 kW),80720,28.435,42.809
+gru_h75,+10m,Steep Ramp (>=150 kW),2661,170.853,182.981
+gru_h75,+10m,Cut-in (<4 m/s),24025,8.139,13.702
+gru_h75,+10m,Slope (4-14 m/s),58879,43.159,62.708
+gru_h75,+10m,Rated (>14 m/s),477,27.691,44.774
+gru_h75,+30m,Calm (<150 kW),76632,38.152,53.438
+gru_h75,+30m,Steep Ramp (>=150 kW),6749,184.453,202.617
+gru_h75,+30m,Cut-in (<4 m/s),24025,16.55,27.035
+gru_h75,+30m,Slope (4-14 m/s),58879,63.735,89.914
+gru_h75,+30m,Rated (>14 m/s),477,38.339,69.965
+gru_h75,+1h,Calm (<150 kW),73258,42.849,59.816
+gru_h75,+1h,Steep Ramp (>=150 kW),10123,190.178,213.117
+gru_h75,+1h,Cut-in (<4 m/s),24025,20.568,38.428
+gru_h75,+1h,Slope (4-14 m/s),58879,77.112,107.643
+gru_h75,+1h,Rated (>14 m/s),477,62.415,93.872
+gru_h75,+3h,Calm (<150 kW),65780,54.94,74.361
+gru_h75,+3h,Steep Ramp (>=150 kW),17601,200.07,234.084
+gru_h75,+3h,Cut-in (<4 m/s),24025,40.212,70.131
+gru_h75,+3h,Slope (4-14 m/s),58879,103.913,142.785
+gru_h75,+3h,Rated (>14 m/s),477,106.847,142.796
+gru_h75,+6h,Calm (<150 kW),58933,64.68,87.442
+gru_h75,+6h,Steep Ramp (>=150 kW),24448,204.516,248.467
+gru_h75,+6h,Cut-in (<4 m/s),24025,61.603,102.219
+gru_h75,+6h,Slope (4-14 m/s),58879,123.111,169.303
+gru_h75,+6h,Rated (>14 m/s),477,174.3,212.295
