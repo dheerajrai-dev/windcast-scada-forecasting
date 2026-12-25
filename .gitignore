@@ -8,13 +8,21 @@ Data/processed/*.csv
 
 # Virtual environments
 .venv/*
+.venv
 
 # pychache
 __pycache__
 __pycache__/*
 *.py[cod]
+.pytest_cache
+.pytest_cache/*
 
 
 # Temporary files
 *.log
 .DS_Store
+
+# Trained model checkpoints
+checkpoints/
+*.pt
+*.pth
