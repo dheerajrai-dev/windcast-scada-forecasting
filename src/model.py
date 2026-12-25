@@ -7,7 +7,7 @@ class Forcaster(nn.Module):
         super(Forcaster, self).__init__()
         self.hidden_size = hidden_size
         self.num_layers = num_layers
-        rnn_dropout = dropout 
+        rnn_dropout = dropout if num_layers > 1 else 0.0
 
         # Choose LSTM or GRU while keeping identical surrounding layers
         if cell_type.lower() == "lstm":
@@ -34,3 +34,17 @@ class Forcaster(nn.Module):
 def count_trainable_params(model):
     """Count how many trainable weights the model has."""
     return sum(p.numel() for p in model.parameters() if p.requires_grad)
+
+
+def find_matched_gru_hidden(input_size, num_layers, output_size, target_params, start_h=64):
+    """Find integer GRU hidden_size whose trainable param count is closest to target_params."""
+    best_h = start_h
+    best_diff = float("inf")
+    for h in range(start_h, start_h + 40):
+        gru = Forcaster(input_size, h, num_layers, output_size, cell_type="gru")
+        diff = abs(count_trainable_params(gru) - target_params)
+        if diff < best_diff:
+            best_diff = diff
+            best_h = h
+    return best_h
+
