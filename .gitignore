@@ -25,6 +25,9 @@ __pycache__/*
 # Generated prediction arrays
 results/*.npy
 
+# Generated feature and target scalers
+*.joblib
+
 # Trained model checkpoints
 checkpoints/
 *.pt
