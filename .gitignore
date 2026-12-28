@@ -1,34 +1,41 @@
-# dataset and docs
+# Raw data files (ignored due to size; keep README tracked)
 Data/raw/*
+!Data/raw/README.md
 Data/processed/*.csv
 
-# ipython notebooks
+# Jupyter checkpoints
 .ipynb_checkpoints
 .ipynb_checkpoints/*
 
 # Virtual environments
 .venv/*
 .venv
+venv/
+env/
 
-# pychache
+# Python bytecode and test cache
 __pycache__
 __pycache__/*
 *.py[cod]
 .pytest_cache
 .pytest_cache/*
 
+# IDE settings
+.vscode/
+.idea/
 
-# Temporary files
+# OS, logs, and temporary files
 *.log
+*.tmp
+*.bak
 .DS_Store
+Thumbs.db
 
 # Generated prediction arrays
 results/*.npy
 
-# Generated feature and target scalers
+# Generated scalers and model checkpoints (regenerated via python src/train.py)
 *.joblib
-
-# Trained model checkpoints
 checkpoints/
 *.pt
 *.pth

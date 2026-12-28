@@ -1,0 +1,37 @@
+paths:
+  clean_data: Data/processed/clean_scada.csv
+  x_scaler: Data/processed/x_scaler.joblib
+  y_scaler: Data/processed/y_scaler.joblib
+  checkpoints_dir: checkpoints
+  final_model: checkpoints/final_model.pt
+  results_dir: results
+  figures_dir: figures
+  raw_data: Data/raw/VestasV52_10_min_raw_SCADA_DkIT 30_Jan2006-12_Mar2020.xlsx
+  pitch_faults: Data/processed/pitch_faults.csv
+
+data:
+  lookback_steps: 36          # 6 hours of 10-minute history
+  horizon_steps: 6            # +1 hour ahead (6 x 10-minute steps)
+  horizon_label: "+1h"
+  rated_power_kw: 850.0
+  ramp_threshold_kw: 150.0
+  purge_hours: 6
+  splits:
+    train_end: "2015-12-31 23:50:00"
+    val_start: "2016-01-01 06:00:00"
+    val_end: "2016-12-31 23:50:00"
+    test_start: "2017-01-01 06:00:00"
+    test_end: "2018-09-30 23:50:00"
+
+model:
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  bidirectional: false
+
+training:
+  batch_size: 256
+  epochs: 15
+  learning_rate: 0.001
+  early_stopping_patience: 4
+  seeds: [42, 100]
