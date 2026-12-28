@@ -1,0 +1,13 @@
+{
+  "model_name": "GRU",
+  "cell_type": "gru",
+  "seed": 100,
+  "hidden_size": 64,
+  "num_layers": 2,
+  "horizon": "+1h",
+  "val_mae": 61.726,
+  "val_rmse": 93.526,
+  "test_mae": 61.602,
+  "test_rmse": 92.666,
+  "checkpoint_path": "checkpoints/final_model.pt"
+}
